@@ -122,11 +122,9 @@ class TestSearchSettingsGenerator:
                     assert record.levelname == "ERROR"
 
     class TestBuildSearchIndex:
-        @pytest.mark.skip("Skipped because mocking is not working")
         def test_raise_exception_if_stork_not_there(self, mocker: MockerFixture):
-            # FIXME: This does not work. And I don;t have any other idea now.
             mocker.patch(
-                "pelican.plugins.search.which",
+                "pelican.plugins.search.stork.which",
                 return_value=None,
             )
 
@@ -173,7 +171,7 @@ class TestSearchSettingsGenerator:
                 assert detect["encoding"] == "utf-8"
 
         def test_output_options_set(self, mocker: MockerFixture):
-            rtoml_patch = mocker.patch("pelican.plugins.search.rtoml.dump")
+            rtoml_patch = mocker.patch("pelican.plugins.search.stork.rtoml.dump")
             mocker.patch(
                 "pelican.plugins.search.SearchSettingsGenerator.get_input_files",
                 return_value=[],
@@ -194,7 +192,7 @@ class TestSearchSettingsGenerator:
             }
 
         def test_output_options_not_set(self, mocker: MockerFixture):
-            rtoml_patch = mocker.patch("pelican.plugins.search.rtoml.dump")
+            rtoml_patch = mocker.patch("pelican.plugins.search.stork.rtoml.dump")
             mocker.patch(
                 "pelican.plugins.search.SearchSettingsGenerator.get_input_files",
                 return_value=[],
@@ -223,7 +221,7 @@ class TestSearchSettingsGenerator:
             mocker.patch(
                 "pathlib.Path.open",
             )
-            rtoml_patch = mocker.patch("pelican.plugins.search.rtoml.dump")
+            rtoml_patch = mocker.patch("pelican.plugins.search.stork.rtoml.dump")
             mocker.patch(
                 "pelican.plugins.search.SearchSettingsGenerator.get_input_files",
                 return_value=test_input_files,

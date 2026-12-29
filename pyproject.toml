@@ -37,6 +37,7 @@ dependencies = [
 
 [project.optional-dependencies]
 markdown = ["markdown>=3.4"]
+pagefind = ["pagefind[bin]>=1.5"]
 
 [dependency-groups]
 lint = [
@@ -47,6 +48,7 @@ test = [
     "invoke>=2.2",
     "chardet>=5.2",
     "markdown>=3.4",
+    "pagefind[bin]>=1.5",
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "pytest-mock>=3.10.0",
